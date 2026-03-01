@@ -1,0 +1,44 @@
+package com.K955.barito_Backend.Entity;
+
+import com.K955.barito_Backend.Enums.MessageRole;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.Instant;
+
+
+@Data
+@Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "chat_messages")
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class ChatMessage {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumns({
+            @JoinColumn(name = "project_id", referencedColumnName = "project_id", nullable = false),
+            @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false)
+    })
+    ChatSession chatSession;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    MessageRole role; //USER, ASSISTANT
+
+    @Column(columnDefinition = "text", nullable = false)
+    String content;
+
+    Integer tokensUsed = 0;
+
+    @CreationTimestamp
+    Instant createdAt;
+
+}
