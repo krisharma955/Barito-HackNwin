@@ -1,0 +1,7 @@
+package com.K955.barito_Backend.Service;
+
+import reactor.core.publisher.Flux;
+
+public interface AiGenerationService {
+    Flux<String> streamResponse(String message, Long projectId);
+}

@@ -1,21 +1,19 @@
 package com.K955.barito_Backend.Entity;
 
-import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-@Data
-@Entity
-@NoArgsConstructor
+import java.io.Serializable;
+
 @AllArgsConstructor
-@Table(name = "chat_messages")
+@NoArgsConstructor
+@Builder
+@ToString
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ChatSessionId {
+public class ChatSessionId implements Serializable {
 
-
+    Long projectId;
+    Long userId;
 
 }

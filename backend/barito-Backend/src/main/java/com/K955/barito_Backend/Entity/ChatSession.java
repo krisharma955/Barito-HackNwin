@@ -13,17 +13,19 @@ import java.time.Instant;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "chat_messages")
+@Table(name = "chat_sessions")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ChatSession {
 
     @EmbeddedId
     ChatSessionId id;
 
+    @MapsId("projectId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "project_id", nullable = false, updatable = false)
     Project project;
 
+    @MapsId("userId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, updatable = false)
     User user;
